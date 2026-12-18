@@ -335,7 +335,7 @@ h2 .w.on{color:var(--ink)}
 .count .roller span{height:1em;line-height:1}
 .video-scene{background:#eef5ef}
 .video-scene img{display:none}
-.v-word{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(3.4rem,11vw,9rem);font-weight:800;letter-spacing:.02em;color:transparent;background-image:url("assets/hero.jpg?v=29");background-size:cover;background-position:center;-webkit-background-clip:text;background-clip:text;animation:maskPan 12s ease-in-out infinite alternate;text-align:center;line-height:1}
+.v-word{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(3.4rem,11vw,9rem);font-weight:800;letter-spacing:.02em;color:transparent;background-image:url("assets/hero.jpg?v=30");background-size:cover;background-position:center;-webkit-background-clip:text;background-clip:text;animation:maskPan 12s ease-in-out infinite alternate;text-align:center;line-height:1}
 @keyframes maskPan{from{background-position:20% 40%}to{background-position:80% 60%}}
 .video-panel.paused .v-word{animation-play-state:paused}
 .footer-nav a{overflow:hidden;display:inline-block;height:1.35em;line-height:1.35em}
@@ -494,3 +494,12 @@ section[id],footer[id]{scroll-margin-top:84px}
   .video-panel{max-width:720px;aspect-ratio:16/8}
   .v-word{font-size:clamp(2.6rem,6vw,4.6rem);padding:0 1rem}
 }
+
+/* v30 hero bottom alignment desktop */
+@media(min-width:769px){
+  .hero-bottom{align-items:center;padding:0 40px 36px}
+  .hero-pills{align-items:center;gap:.7rem}
+  .hero-pills span{min-width:150px;text-align:center;padding:.65rem 1.4rem;line-height:1.2}
+  .scroll-ind{position:absolute;right:28px;top:50%;transform:translateY(-50%)}
+}
+@media(min-width:769px){.hero-bottom{position:static}.scroll-ind{z-index:3}}
