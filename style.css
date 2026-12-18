@@ -335,7 +335,7 @@ h2 .w.on{color:var(--ink)}
 .count .roller span{height:1em;line-height:1}
 .video-scene{background:#eef5ef}
 .video-scene img{display:none}
-.v-word{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(3.4rem,11vw,9rem);font-weight:800;letter-spacing:.02em;color:transparent;background-image:url("assets/hero.jpg?v=34");background-size:cover;background-position:center;-webkit-background-clip:text;background-clip:text;animation:maskPan 12s ease-in-out infinite alternate;text-align:center;line-height:1}
+.v-word{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(3.4rem,11vw,9rem);font-weight:800;letter-spacing:.02em;color:transparent;background-image:url("assets/hero.jpg?v=35");background-size:cover;background-position:center;-webkit-background-clip:text;background-clip:text;animation:maskPan 12s ease-in-out infinite alternate;text-align:center;line-height:1}
 @keyframes maskPan{from{background-position:20% 40%}to{background-position:80% 60%}}
 .video-panel.paused .v-word{animation-play-state:paused}
 .footer-nav a{overflow:hidden;display:inline-block;height:1.35em;line-height:1.35em}
@@ -527,3 +527,25 @@ section[id],footer[id]{scroll-margin-top:84px}
   .brand-mark img{width:46px;height:46px}
   .footer-brand img{width:62px;height:62px;flex-basis:62px}
 }
+
+/* v35 desktop responsive opening fix */
+@media(min-width:769px){
+  .hero{min-height:calc(100svh - 0px)}
+  .hero-centre{padding-top:120px;padding-bottom:24px}
+  h1{font-size:clamp(3.4rem,7.2vw,6.2rem);line-height:1.08}
+  .hero-bottom{padding-bottom:28px}
+}
+@media(min-width:769px) and (max-width:1180px){
+  h1{font-size:clamp(3rem,6.4vw,4.6rem)}
+  .hero-centre{padding-top:104px}
+  .hero-centre p{font-size:1rem;max-width:640px;margin-left:auto;margin-right:auto}
+  .brand{font-size:1.2rem}
+  .nav{gap:1.4rem}
+}
+@media(max-height:700px) and (min-width:769px){
+  .hero{min-height:100svh}
+  .hero-centre{padding-top:96px;padding-bottom:12px}
+  h1{font-size:clamp(2.8rem,6vw,4.2rem)}
+  .glass-pill{margin-bottom:.8rem}
+}
+#preloader{transition:opacity .35s ease,visibility .35s}
