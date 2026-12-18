@@ -1,6 +1,10 @@
 (function () {
   "use strict";
   document.getElementById("year").textContent = new Date().getFullYear();
+  window.addEventListener("load", function () {
+    setTimeout(function () { document.getElementById("preloader").classList.add("done"); }, 450);
+  });
+  setTimeout(function () { document.getElementById("preloader").classList.add("done"); }, 2200);
 
   var burger = document.getElementById("burger");
   var nav = document.getElementById("nav");
@@ -9,121 +13,125 @@
     burger.setAttribute("aria-expanded", open ? "true" : "false");
   });
   nav.querySelectorAll("a").forEach(function (a) {
-    a.addEventListener("click", function () {
-      nav.classList.remove("open");
-      burger.setAttribute("aria-expanded", "false");
-    });
+    a.addEventListener("click", function () { nav.classList.remove("open"); });
   });
 
   var revealEls = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
-        if (e.isIntersecting) {
-          e.target.classList.add("in");
-          io.unobserve(e.target);
-        }
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
       });
-    }, { threshold: 0.04, rootMargin: '0px 0px -4% 0px' });
+    }, { threshold: 0.06, rootMargin: "0px 0px -4% 0px" });
     revealEls.forEach(function (el) { io.observe(el); });
-    window.setTimeout(function () {
-      revealEls.forEach(function (el) {
-        var r = el.getBoundingClientRect();
-        if (r.top < window.innerHeight && r.bottom > 0) el.classList.add('in');
-      });
-    }, 350);
   } else {
     revealEls.forEach(function (el) { el.classList.add("in"); });
   }
 
-  var tabData = [
-    {
-      tag: "Doctor Led",
-      title: "No plan before assessment",
-      body: "Each case starts with assessment by Dr. Gulab Shah (MBBS, MD, RMP (Pak), Registration No. 12343-N). Only after understanding the full situation is a treatment plan prepared and explained.",
-      chips: ["Confidential discussion", "Clear explanation"]
-    },
-    {
-      tag: "Family Support",
-      title: "Recovery is a family journey",
-      body: "Parents, spouses and family members are guided from the first call, through treatment, to aftercare at home, so support continues where recovery is lived every day.",
-      chips: ["Guidance for parents", "Support for spouses"]
-    },
-    {
-      tag: "Privacy",
-      title: "Dignity at every step",
-      body: "The first conversation is private. Share only what you are comfortable sharing on call or WhatsApp, and ask anything before deciding the next step.",
-      chips: ["Private first call", "No obligation to decide"]
-    },
-    {
-      tag: "Aftercare",
-      title: "Support after treatment",
-      body: "After the main treatment phase, follow-up and aftercare guidance helps the patient stay on track and helps the family know what to watch for at home.",
-      chips: ["Follow-up guidance", "Family aftercare"]
+  document.querySelectorAll(".count").forEach(function (el) {
+    var to = Number(el.getAttribute("data-to"));
+    var done = false;
+    function run() {
+      if (done) return; done = true;
+      var start = null;
+      function tick(t) {
+        if (!start) start = t;
+        var p = Math.min((t - start) / 900, 1);
+        el.textContent = Math.round(to * p);
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
     }
-  ];
-  var tabs = document.querySelectorAll(".tab");
-  var tag = document.getElementById("tabTag");
-  var title = document.getElementById("tabTitle");
-  var body = document.getElementById("tabBody");
-  var chips = document.getElementById("tabChips");
-  tabs.forEach(function (tab) {
-    tab.addEventListener("click", function () {
-      var d = tabData[Number(tab.getAttribute("data-tab"))];
-      tabs.forEach(function (t) {
-        t.classList.remove("active");
-        t.setAttribute("aria-selected", "false");
-      });
-      tab.classList.add("active");
-      tab.setAttribute("aria-selected", "true");
-      tag.textContent = d.tag;
-      title.textContent = d.title;
-      body.textContent = d.body;
-      chips.innerHTML = d.chips.map(function (c) {
-        return "<span>" + c + "</span>";
-      }).join("");
-    });
+    if ("IntersectionObserver" in window) {
+      var cio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { run(); cio.disconnect(); } });
+      }, { threshold: 0.4 });
+      cio.observe(el);
+    } else { run(); }
   });
 
-  var pinWrap = document.getElementById("pinWrap");
-  var pinBar = document.getElementById("pinBar");
-  var steps = Array.prototype.slice.call(document.querySelectorAll(".step"));
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var colL = document.querySelector(".col-left");
+  var colR = document.querySelector(".col-right");
+  var how = document.querySelector(".how");
+  function parallax() {
+    if (window.innerWidth <= 820 || !how) return;
+    var r = how.getBoundingClientRect();
+    var p = Math.max(-1, Math.min(1, (window.innerHeight / 2 - (r.top + r.height / 2)) / r.height));
+    colL.style.transform = "translateY(" + (p * -26) + "px)";
+    colR.style.transform = "translateY(" + (p * 26) + "px)";
+  }
+  window.addEventListener("scroll", function () { requestAnimationFrame(parallax); }, { passive: true });
+  parallax();
 
-  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
-
-  function updatePin() {
-    if (reduced) {
-      steps.forEach(function (s) { s.style.opacity = "1"; s.style.transform = "none"; });
-      pinBar.style.width = "100%";
-      return;
-    }
-    var rect = pinWrap.getBoundingClientRect();
-    var total = pinWrap.offsetHeight - window.innerHeight;
-    var progress = total > 0 ? clamp(-rect.top / total, 0, 1) : 0;
-    pinBar.style.width = (progress * 100).toFixed(1) + "%";
-    steps.forEach(function (step, i) {
-      var start = i * 0.22;
-      var local = clamp((progress - start) / 0.2, 0, 1);
-      var eased = 1 - Math.pow(1 - local, 3);
-      step.style.opacity = (0.25 + 0.75 * eased).toFixed(3);
-      step.style.transform =
-        "translateY(" + ((1 - eased) * 46).toFixed(1) + "px) scale(" +
-        (0.96 + 0.04 * eased).toFixed(3) + ")";
+  var approach = [
+    { t: "Assessment First", b: "No plan before assessment. Dr. Gulab Shah understands the full situation first, then prepares and explains the treatment plan.", pills: ["Doctor Led", "Clear Explanation"], icon: "\u{1FA7A}", bg: "linear-gradient(160deg,#bfe6cc,#0b6b2f)" },
+    { t: "Family Involvement", b: "Parents, spouses and family members are guided from the first call, through treatment, to aftercare at home.", pills: ["Family Guidance", "Home Support"], icon: "\u{1F91D}", bg: "linear-gradient(160deg,#fff0bd,#f4ba02)" },
+    { t: "Safe and Private Space", b: "The first conversation is confidential. Share only what you are comfortable sharing, and ask anything before deciding.", pills: ["Privacy", "Dignity"], icon: "\u{1F512}", bg: "linear-gradient(160deg,#cfe7fa,#1663c7)" },
+    { t: "Structured Daily Care", b: "Care continues with structured support and counselling, with the family kept informed and involved at every step.", pills: ["Structured Care", "Counselling"], icon: "\u{1F331}", bg: "linear-gradient(160deg,#e6dcff,#7c4dff)" },
+    { t: "Aftercare Guidance", b: "After the main treatment phase, follow-up guidance helps the patient stay on track and the family know what to watch for.", pills: ["Follow-up", "Aftercare"], icon: "\u2600", bg: "linear-gradient(160deg,#bfe6cc,#1663c7)" }
+  ];
+  var apTitle = document.getElementById("apTitle");
+  var apBody = document.getElementById("apBody");
+  var apPills = document.getElementById("apPills");
+  var apArt = document.getElementById("apArt");
+  var apIcon = document.getElementById("apIcon");
+  var apDots = document.getElementById("apDots");
+  var apIndex = 0, apTimer = null;
+  approach.forEach(function (_, i) {
+    var d = document.createElement("button");
+    d.setAttribute("aria-label", "Approach slide " + (i + 1));
+    d.addEventListener("click", function () { showApproach(i); restartApproach(); });
+    apDots.appendChild(d);
+  });
+  function showApproach(i) {
+    apIndex = (i + approach.length) % approach.length;
+    var s = approach[apIndex];
+    apTitle.textContent = s.t;
+    apBody.textContent = s.b;
+    apPills.innerHTML = s.pills.map(function (p) { return "<span><i></i>" + p + "</span>"; }).join("");
+    apIcon.textContent = s.icon;
+    apArt.style.background = s.bg;
+    apDots.querySelectorAll("button").forEach(function (d, j) {
+      d.classList.toggle("active", j === apIndex);
     });
   }
-
-  var ticking = false;
-  function onScroll() {
-    if (!ticking) {
-      ticking = true;
-      window.requestAnimationFrame(function () {
-        updatePin();
-        ticking = false;
-      });
-    }
+  function restartApproach() {
+    clearInterval(apTimer);
+    apTimer = setInterval(function () { showApproach(apIndex + 1); }, 4200);
   }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", onScroll);
-  updatePin();
+  showApproach(0); restartApproach();
+
+  var stories = [
+    { q: "\"What if he refuses to come? We do not know how to start this conversation at home.\"", n: "Family Guidance", r: "Call first, even before he agrees", icon: "\u{1F91D}", bg: "linear-gradient(160deg,#fff0bd,#f4ba02)" },
+    { q: "\"What will happen at assessment, and who will explain the treatment plan to us?\"", n: "Doctor Assessment", r: "Dr. Gulab Shah explains the plan", icon: "\u{1FA7A}", bg: "linear-gradient(160deg,#bfe6cc,#0b6b2f)" },
+    { q: "\"What are the fees, and when will we know the full cost before admission?\"", n: "Fee Clarity", r: "Explained after assessment, before admission", icon: "\u{1F4CB}", bg: "linear-gradient(160deg,#cfe7fa,#1663c7)" },
+    { q: "\"After treatment ends, how do we support recovery at home every day?\"", n: "Aftercare Guidance", r: "Follow-up support for the family", icon: "\u{1F331}", bg: "linear-gradient(160deg,#e6dcff,#7c4dff)" }
+  ];
+  var stQ = document.getElementById("storyQuote");
+  var stN = document.getElementById("storyName");
+  var stR = document.getElementById("storyRole");
+  var stArt = document.getElementById("storyArt");
+  var stIcon = document.getElementById("storyIcon");
+  var stIndex = 0, stTimer = null;
+  function showStory(i) {
+    stIndex = (i + stories.length) % stories.length;
+    var s = stories[stIndex];
+    stQ.textContent = s.q; stN.textContent = s.n; stR.textContent = s.r;
+    stIcon.textContent = s.icon; stArt.style.background = s.bg;
+  }
+  function restartStory() {
+    clearInterval(stTimer);
+    stTimer = setInterval(function () { showStory(stIndex + 1); }, 5200);
+  }
+  document.getElementById("storyPrev").addEventListener("click", function () { showStory(stIndex - 1); restartStory(); });
+  document.getElementById("storyNext").addEventListener("click", function () { showStory(stIndex + 1); restartStory(); });
+  showStory(0); restartStory();
+
+  var panel = document.getElementById("videoPanel");
+  var vBtn = document.getElementById("videoBtn");
+  vBtn.addEventListener("click", function () {
+    var paused = panel.classList.toggle("paused");
+    vBtn.innerHTML = paused ? "&#9654;" : "&#10073;&#10073;";
+    vBtn.setAttribute("aria-label", paused ? "Play animation" : "Pause animation");
+  });
 })();
