@@ -92,3 +92,4 @@
     vWord.textContent = vWords[vIndex];
   }, 3600);
 })();
+document.querySelectorAll('#nav a').forEach(function(a){a.addEventListener('click',function(){var n=document.getElementById('nav');if(n)n.classList.remove('open');var b=document.getElementById('burger');if(b)b.setAttribute('aria-expanded','false');});});
