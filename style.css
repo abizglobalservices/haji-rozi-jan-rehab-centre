@@ -110,10 +110,10 @@ img{max-width:100%;display:block}
 
 /* how it works */
 .how-wrap{position:relative}
-.how-head{position:sticky;top:50vh;transform:translateY(-50%);z-index:3;text-align:center;max-width:300px;margin:0 auto -300px;pointer-events:none}
-.how-head h2{font-size:clamp(1.9rem,2.7vw,2.45rem)}
+.how-head{position:sticky;top:50vh;transform:translateY(-50%);z-index:3;text-align:center;max-width:258px;margin:0 auto -300px;pointer-events:none}
+.how-head h2{font-size:clamp(1.75rem,2.3vw,2.1rem)}
 .how-head .eyebrow{justify-content:center}
-.how-head p{color:var(--grey);margin-top:1rem}
+.how-head p{color:var(--grey);margin-top:1rem;font-size:.92rem}
 .how-cols{display:grid;grid-template-columns:1fr 1fr;gap:min(24vw,270px)}
 .how-col{display:grid;gap:12px;align-content:start}
 .col-right{margin-top:190px}

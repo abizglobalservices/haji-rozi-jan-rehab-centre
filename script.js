@@ -2,9 +2,9 @@
   "use strict";
   document.getElementById("year").textContent = new Date().getFullYear();
   window.addEventListener("load", function () {
-    setTimeout(function () { document.getElementById("preloader").classList.add("done"); }, 450);
+    setTimeout(function () { document.getElementById("preloader").classList.add("done"); }, 200);
   });
-  setTimeout(function () { document.getElementById("preloader").classList.add("done"); }, 2200);
+  setTimeout(function () { document.getElementById("preloader").classList.add("done"); }, 1100);
 
   var burger = document.getElementById("burger");
   var nav = document.getElementById("nav");
