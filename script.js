@@ -103,7 +103,7 @@ document.querySelectorAll('#nav a').forEach(function(a){a.addEventListener('clic
 (function(){
   var mbbs=document.querySelector('.mbbs'); if(!mbbs) return;
   var letters=mbbs.querySelectorAll('span'); var final=['M','B','B','S'];
-  var pool='ABCDEFGHIJKLMNOPQRSTUVWXYZ'; var running=false;
+  var pool='MBBS'; var running=false;
   function scramble(){
     if(running) return; running=true;
     var start=null, dur=1600;
