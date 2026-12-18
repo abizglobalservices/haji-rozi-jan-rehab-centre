@@ -42,30 +42,6 @@
   window.addEventListener("scroll", function () { requestAnimationFrame(parallax); }, { passive: true });
   parallax();
 
-  var stories = [
-    { q: "\"What if he refuses to come? We do not know how to start this conversation at home.\"", n: "Family Guidance", r: "Call first, even before he agrees", img: "assets/family.jpg?v=14" },
-    { q: "\"What will happen at assessment, and who will explain the treatment plan to us?\"", n: "Doctor Assessment", r: "Dr. Gulab Shah explains the plan", img: "assets/doctor.jpg?v=14" },
-    { q: "\"What are the fees, and when will we know the full cost before admission?\"", n: "Fee Clarity", r: "Explained after assessment, before admission", img: "assets/hero.jpg?v=14" },
-    { q: "\"After treatment ends, how do we support recovery at home every day?\"", n: "Aftercare Guidance", r: "Follow-up support for the family", img: "assets/garden.jpg?v=14" }
-  ];
-  var stQ = document.getElementById("storyQuote");
-  var stN = document.getElementById("storyName");
-  var stR = document.getElementById("storyRole");
-  var stArt = document.getElementById("storyArt");
-  var stImg = document.getElementById("storyImg");
-  var stIndex = 0, stTimer = null;
-  function showStory(i) {
-    stIndex = (i + stories.length) % stories.length;
-    var s = stories[stIndex];
-    stQ.textContent = s.q; stN.textContent = s.n; stR.textContent = s.r;
-    stArt.classList.add("fading");
-    setTimeout(function () { stImg.src = s.img; stArt.classList.remove("fading"); }, 220);
-  }
-  function restartStory() { clearInterval(stTimer); }
-  document.getElementById("storyPrev").addEventListener("click", function () { showStory(stIndex - 1); restartStory(); });
-  document.getElementById("storyNext").addEventListener("click", function () { showStory(stIndex + 1); restartStory(); });
-  showStory(0); restartStory();
-
   var panel = document.getElementById("videoPanel");
   var vBtn = document.getElementById("videoBtn");
   vBtn.addEventListener("click", function () {
