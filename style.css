@@ -335,7 +335,7 @@ h2 .w.on{color:var(--ink)}
 .count .roller span{height:1em;line-height:1}
 .video-scene{background:#eef5ef}
 .video-scene img{display:none}
-.v-word{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(3.4rem,11vw,9rem);font-weight:800;letter-spacing:.02em;color:transparent;background-image:url("assets/hero.jpg?v=7");background-size:cover;background-position:center;-webkit-background-clip:text;background-clip:text;animation:maskPan 12s ease-in-out infinite alternate;text-align:center;line-height:1}
+.v-word{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(3.4rem,11vw,9rem);font-weight:800;letter-spacing:.02em;color:transparent;background-image:url("assets/hero.jpg?v=8");background-size:cover;background-position:center;-webkit-background-clip:text;background-clip:text;animation:maskPan 12s ease-in-out infinite alternate;text-align:center;line-height:1}
 @keyframes maskPan{from{background-position:20% 40%}to{background-position:80% 60%}}
 .video-panel.paused .v-word{animation-play-state:paused}
 .footer-nav a{overflow:hidden;display:inline-block;height:1.35em;line-height:1.35em}
@@ -344,3 +344,14 @@ h2 .w.on{color:var(--ink)}
 #preloader{background:rgba(6,40,24,.45);backdrop-filter:blur(10px)}
 #preloader img{width:92px;height:92px}
 @media(max-width:820px){.site-header nav{background:rgba(255,255,255,.96)}}
+
+/* v8 nav pill, dots, full-bleed photos */
+.nav{background:rgba(255,255,255,.22);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:.35rem;gap:.2rem}
+.nav a{padding:.55rem 1rem;border-radius:999px;transition:background .3s,color .3s}
+.nav a:first-child{background:#fff;color:var(--ink)}
+.nav a:hover{background:rgba(255,255,255,.8);color:var(--ink)}
+.dots button{width:9px;height:9px}
+.dots button.active{width:9px;background:var(--ink)}
+.approach-art img,.story-art img,.blog-art img,.cta-art img,.step-art img,.why-photo img{object-fit:cover;object-position:center}
+.pc-img{object-fit:cover;object-position:center}
+@media(max-width:820px){.nav{background:rgba(255,255,255,.97)}.nav a{color:var(--ink)}}
