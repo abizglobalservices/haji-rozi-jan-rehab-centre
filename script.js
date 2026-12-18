@@ -43,11 +43,11 @@
   parallax();
 
   var approach = [
-    { t: "Assessment First", b: "No plan before assessment. Dr. Gulab Shah understands the full situation first, then prepares and explains the treatment plan.", pills: ["Doctor Led", "Clear Explanation"], img: "assets/doctor.jpg?v=11" },
-    { t: "Family Involvement", b: "Parents, spouses and family members are guided from the first call, through treatment, to aftercare at home.", pills: ["Family Guidance", "Home Support"], img: "assets/family.jpg?v=11" },
-    { t: "Safe and Private Space", b: "The first conversation is confidential. Share only what you are comfortable sharing, and ask anything before deciding.", pills: ["Privacy", "Dignity"], img: "assets/garden.jpg?v=11" },
-    { t: "Structured Daily Care", b: "Care continues with structured support and counselling, with the family kept informed and involved at every step.", pills: ["Structured Care", "Counselling"], img: "assets/hero.jpg?v=11" },
-    { t: "Aftercare Guidance", b: "After the main treatment phase, follow-up guidance helps the patient stay on track and the family know what to watch for.", pills: ["Follow-up", "Aftercare"], img: "assets/garden.jpg?v=11" }
+    { t: "Assessment First", b: "No plan before assessment. Dr. Gulab Shah understands the full situation first, then prepares and explains the treatment plan.", pills: ["Doctor Led", "Clear Explanation"], img: "assets/doctor.jpg?v=12" },
+    { t: "Family Involvement", b: "Parents, spouses and family members are guided from the first call, through treatment, to aftercare at home.", pills: ["Family Guidance", "Home Support"], img: "assets/family.jpg?v=12" },
+    { t: "Safe and Private Space", b: "The first conversation is confidential. Share only what you are comfortable sharing, and ask anything before deciding.", pills: ["Privacy", "Dignity"], img: "assets/garden.jpg?v=12" },
+    { t: "Structured Daily Care", b: "Care continues with structured support and counselling, with the family kept informed and involved at every step.", pills: ["Structured Care", "Counselling"], img: "assets/hero.jpg?v=12" },
+    { t: "Aftercare Guidance", b: "After the main treatment phase, follow-up guidance helps the patient stay on track and the family know what to watch for.", pills: ["Follow-up", "Aftercare"], img: "assets/garden.jpg?v=12" }
   ];
   var apTitle = document.getElementById("apTitle");
   var apBody = document.getElementById("apBody");
@@ -84,10 +84,10 @@
   showApproach(0); restartApproach();
 
   var stories = [
-    { q: "\"What if he refuses to come? We do not know how to start this conversation at home.\"", n: "Family Guidance", r: "Call first, even before he agrees", img: "assets/family.jpg?v=11" },
-    { q: "\"What will happen at assessment, and who will explain the treatment plan to us?\"", n: "Doctor Assessment", r: "Dr. Gulab Shah explains the plan", img: "assets/doctor.jpg?v=11" },
-    { q: "\"What are the fees, and when will we know the full cost before admission?\"", n: "Fee Clarity", r: "Explained after assessment, before admission", img: "assets/hero.jpg?v=11" },
-    { q: "\"After treatment ends, how do we support recovery at home every day?\"", n: "Aftercare Guidance", r: "Follow-up support for the family", img: "assets/garden.jpg?v=11" }
+    { q: "\"What if he refuses to come? We do not know how to start this conversation at home.\"", n: "Family Guidance", r: "Call first, even before he agrees", img: "assets/family.jpg?v=12" },
+    { q: "\"What will happen at assessment, and who will explain the treatment plan to us?\"", n: "Doctor Assessment", r: "Dr. Gulab Shah explains the plan", img: "assets/doctor.jpg?v=12" },
+    { q: "\"What are the fees, and when will we know the full cost before admission?\"", n: "Fee Clarity", r: "Explained after assessment, before admission", img: "assets/hero.jpg?v=12" },
+    { q: "\"After treatment ends, how do we support recovery at home every day?\"", n: "Aftercare Guidance", r: "Follow-up support for the family", img: "assets/garden.jpg?v=12" }
   ];
   var stQ = document.getElementById("storyQuote");
   var stN = document.getElementById("storyName");
