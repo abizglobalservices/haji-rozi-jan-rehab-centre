@@ -1,87 +1,129 @@
+(function () {
+  "use strict";
+  document.getElementById("year").textContent = new Date().getFullYear();
 
-(function(){
-  // Preloader
-  var pre=document.getElementById('preloader');
-  function hidePre(){ if(pre) pre.classList.add('done'); }
-  window.addEventListener('load',function(){ setTimeout(hidePre,650); });
-  setTimeout(hidePre,2600);
-
-  // Mobile nav
-  var burger=document.querySelector('.burger'), nav=document.querySelector('nav.main');
-  if(burger&&nav){ burger.addEventListener('click',function(){ nav.classList.toggle('open'); }); }
-
-  // Reveal on scroll (sections fully in view before animating in)
-  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }); },{threshold:.25});
-  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
-
-  // Pinned hero: scroll progress drives headline change + layer parallax
-  var pin=document.querySelector('.hero-pin');
-  if(pin){
-    var heads=pin.querySelectorAll('.hero-head'), dots=pin.querySelectorAll('.hero-dots i');
-    var sun=pin.querySelector('.l-sun'), clouds=pin.querySelector('.l-clouds'), hillsB=pin.querySelector('.l-hills-b'), hillsF=pin.querySelector('.l-hills-f'), house=pin.querySelector('.l-house');
-    var ticking=false;
-    function heroUpdate(){
-      var r=pin.getBoundingClientRect(), total=pin.offsetHeight-window.innerHeight;
-      var p=Math.min(1,Math.max(0,-r.top/total));
-      var idx=p<.34?0:(p<.67?1:2);
-      heads.forEach(function(h,i){ h.classList.toggle('on',i===idx); });
-      dots.forEach(function(d,i){ d.classList.toggle('on',i===idx); });
-      if(sun) sun.style.transform='translateY('+(-p*46)+'px)';
-      if(clouds) clouds.style.transform='translateX('+(p*70)+'px)';
-      if(hillsB) hillsB.style.transform='translateY('+(p*16)+'px)';
-      if(hillsF) hillsF.style.transform='translateY('+(p*34)+'px)';
-      if(house) house.style.transform='translateY('+(p*10)+'px) scale('+(1+p*.04)+')';
-      ticking=false;
-    }
-    window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; requestAnimationFrame(heroUpdate);} },{passive:true});
-    heroUpdate();
-  }
-
-  // Chair selector
-  var chairData={
-    manshiyat:{tag:'Tark-e-Manshiyat',title:'Freedom from drug addiction, step by step',body:'Care begins with a confidential discussion about the situation, followed by a doctor led assessment. The treatment plan is made after assessment, and the family stays involved at every step so recovery is supported at home as well.',doctor:'Doctor led assessment: Dr Gulabshah (MBBS, MD, RMP Pak, Registration No. 12343-N) assesses each case before a treatment plan is decided.',next:'Next step: call or WhatsApp to discuss the situation confidentially and arrange an assessment.'},
-    zehni:{tag:'Zehni Amraz',title:'Care for mental disorders with dignity',body:'Mental health concerns are discussed privately and respectfully. After a doctor led assessment, a care plan is prepared and explained to the family, including how they can support their loved one during treatment.',doctor:'Doctor led assessment: Dr Gulabshah (MBBS, MD, RMP Pak, Registration No. 12343-N) assesses each case before a treatment plan is decided.',next:'Next step: call or WhatsApp to talk through the concern and arrange an assessment.'},
-    nafsiati:{tag:'Nafsiati Amraz',title:'Support for psychological disorders',body:'Psychological difficulties need patient, structured support. The centre starts with listening: a private conversation, a doctor led assessment, then a care plan with family involvement and follow-up guidance.',doctor:'Doctor led assessment: Dr Gulabshah (MBBS, MD, RMP Pak, Registration No. 12343-N) assesses each case before a treatment plan is decided.',next:'Next step: call or WhatsApp to discuss the situation confidentially and arrange an assessment.'},
-    family:{tag:'Family Guidance',title:'Guidance for families, from the first call',body:'Many families call before their loved one agrees to come. The centre guides families on how to start the conversation at home, what to expect at assessment, and how to stay involved during treatment and aftercare.',doctor:'Families can speak with the centre first. A doctor led assessment is arranged when the patient is ready to visit either branch.',next:'Next step: call or WhatsApp as a family member and ask for guidance. You do not need to wait.'}
-  };
-  var opts=document.querySelectorAll('.chair-opt'), panel=document.querySelector('.chair-panel');
-  if(opts.length&&panel){
-    var pTag=panel.querySelector('.cp-tag'), pTitle=panel.querySelector('h3'), pBody=panel.querySelector('.cp-body'), pDoc=panel.querySelector('.cp-doctor'), pNext=panel.querySelector('.cp-next-text');
-    opts.forEach(function(o){ o.addEventListener('click',function(){
-      opts.forEach(function(x){x.classList.remove('on');}); o.classList.add('on');
-      var d=chairData[o.getAttribute('data-k')]; if(!d) return;
-      panel.classList.remove('cp-fade'); void panel.offsetWidth; panel.classList.add('cp-fade');
-      pTag.textContent=d.tag; pTitle.textContent=d.title; pBody.textContent=d.body; pDoc.innerHTML=d.doctor; pNext.textContent=d.next;
-    });});
-  }
-
-  // Journey progress rail
-  var railFill=document.querySelector('.rail-fill'), steps=document.querySelectorAll('.j-step');
-  if(railFill&&steps.length){
-    var sio=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('on'); } }); },{threshold:.5});
-    steps.forEach(function(s){ sio.observe(s); });
-    var journey=document.querySelector('.journey');
-    window.addEventListener('scroll',function(){
-      if(!journey) return; var r=journey.getBoundingClientRect();
-      var p=Math.min(1,Math.max(0,(window.innerHeight-r.top)/(r.height+window.innerHeight*.4)));
-      railFill.style.height=(p*100)+'%';
-    },{passive:true});
-  }
-
-  // FAQ accordion
-  document.querySelectorAll('.acc-item').forEach(function(item){
-    var q=item.querySelector('.acc-q'), a=item.querySelector('.acc-a');
-    q.addEventListener('click',function(){
-      var open=item.classList.contains('open');
-      document.querySelectorAll('.acc-item.open').forEach(function(x){ x.classList.remove('open'); x.querySelector('.acc-a').style.maxHeight='0px'; });
-      if(!open){ item.classList.add('open'); a.style.maxHeight=a.scrollHeight+'px'; }
+  var burger = document.getElementById("burger");
+  var nav = document.getElementById("nav");
+  burger.addEventListener("click", function () {
+    var open = nav.classList.toggle("open");
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  nav.querySelectorAll("a").forEach(function (a) {
+    a.addEventListener("click", function () {
+      nav.classList.remove("open");
+      burger.setAttribute("aria-expanded", "false");
     });
   });
 
-  // WhatsApp float fades out at footer credit line
-  var wa=document.querySelector('.wa-float'), credit=document.querySelector('.credit-line');
-  if(wa&&credit){
-    var cio=new IntersectionObserver(function(es){ es.forEach(function(e){ wa.classList.toggle('hide',e.isIntersecting); }); },{threshold:.4});
-    cio.observe(credit);
+  var revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add("in");
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.04, rootMargin: '0px 0px -4% 0px' });
+    revealEls.forEach(function (el) { io.observe(el); });
+    window.setTimeout(function () {
+      revealEls.forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight && r.bottom > 0) el.classList.add('in');
+      });
+    }, 350);
+  } else {
+    revealEls.forEach(function (el) { el.classList.add("in"); });
   }
+
+  var tabData = [
+    {
+      tag: "Doctor Led",
+      title: "No plan before assessment",
+      body: "Each case starts with assessment by Dr. Gulab Shah (MBBS, MD, RMP (Pak), Registration No. 12343-N). Only after understanding the full situation is a treatment plan prepared and explained.",
+      chips: ["Confidential discussion", "Clear explanation"]
+    },
+    {
+      tag: "Family Support",
+      title: "Recovery is a family journey",
+      body: "Parents, spouses and family members are guided from the first call, through treatment, to aftercare at home, so support continues where recovery is lived every day.",
+      chips: ["Guidance for parents", "Support for spouses"]
+    },
+    {
+      tag: "Privacy",
+      title: "Dignity at every step",
+      body: "The first conversation is private. Share only what you are comfortable sharing on call or WhatsApp, and ask anything before deciding the next step.",
+      chips: ["Private first call", "No obligation to decide"]
+    },
+    {
+      tag: "Aftercare",
+      title: "Support after treatment",
+      body: "After the main treatment phase, follow-up and aftercare guidance helps the patient stay on track and helps the family know what to watch for at home.",
+      chips: ["Follow-up guidance", "Family aftercare"]
+    }
+  ];
+  var tabs = document.querySelectorAll(".tab");
+  var tag = document.getElementById("tabTag");
+  var title = document.getElementById("tabTitle");
+  var body = document.getElementById("tabBody");
+  var chips = document.getElementById("tabChips");
+  tabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      var d = tabData[Number(tab.getAttribute("data-tab"))];
+      tabs.forEach(function (t) {
+        t.classList.remove("active");
+        t.setAttribute("aria-selected", "false");
+      });
+      tab.classList.add("active");
+      tab.setAttribute("aria-selected", "true");
+      tag.textContent = d.tag;
+      title.textContent = d.title;
+      body.textContent = d.body;
+      chips.innerHTML = d.chips.map(function (c) {
+        return "<span>" + c + "</span>";
+      }).join("");
+    });
+  });
+
+  var pinWrap = document.getElementById("pinWrap");
+  var pinBar = document.getElementById("pinBar");
+  var steps = Array.prototype.slice.call(document.querySelectorAll(".step"));
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+  function updatePin() {
+    if (reduced) {
+      steps.forEach(function (s) { s.style.opacity = "1"; s.style.transform = "none"; });
+      pinBar.style.width = "100%";
+      return;
+    }
+    var rect = pinWrap.getBoundingClientRect();
+    var total = pinWrap.offsetHeight - window.innerHeight;
+    var progress = total > 0 ? clamp(-rect.top / total, 0, 1) : 0;
+    pinBar.style.width = (progress * 100).toFixed(1) + "%";
+    steps.forEach(function (step, i) {
+      var start = i * 0.22;
+      var local = clamp((progress - start) / 0.2, 0, 1);
+      var eased = 1 - Math.pow(1 - local, 3);
+      step.style.opacity = (0.25 + 0.75 * eased).toFixed(3);
+      step.style.transform =
+        "translateY(" + ((1 - eased) * 46).toFixed(1) + "px) scale(" +
+        (0.96 + 0.04 * eased).toFixed(3) + ")";
+    });
+  }
+
+  var ticking = false;
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(function () {
+        updatePin();
+        ticking = false;
+      });
+    }
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  updatePin();
 })();
