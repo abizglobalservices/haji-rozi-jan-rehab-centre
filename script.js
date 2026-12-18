@@ -69,19 +69,26 @@
   scrubHeadings();
   document.querySelectorAll(".count").forEach(function (el) {
     var to = Number(el.getAttribute("data-to"));
-    var digits = "";
-    for (var d = 0; d <= to; d++) digits += "<span>" + d + "</span>";
-    el.innerHTML = '<span class="roller">' + digits + "</span>";
-    var roller = el.querySelector(".roller");
-    var done = false;
-    function roll() {
-      if (done) return; done = true;
-      requestAnimationFrame(function () { roller.style.transform = "translateY(-" + to + "em)"; });
+    var running = false;
+    function animateCount() {
+      if (running) return; running = true;
+      var start = null, dur = 1800;
+      function step(ts) {
+        if (!start) start = ts;
+        var p = Math.min(1, (ts - start) / dur);
+        var eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(eased * to);
+        el.style.transform = "translateY(" + ((1 - eased) * 14) + "px) scale(" + (0.92 + eased * 0.08) + ")";
+        if (p < 1) requestAnimationFrame(step);
+        else { el.textContent = to; el.style.transform = ""; running = false; }
+      }
+      el.textContent = "0";
+      requestAnimationFrame(step);
     }
     if ("IntersectionObserver" in window) {
-      var o = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { roll(); o.disconnect(); } }, { threshold: 0.4 });
+      var o = new IntersectionObserver(function (e) { if (e[0].isIntersecting) animateCount(); }, { threshold: 0.4 });
       o.observe(el);
-    } else { roll(); }
+    } else { animateCount(); }
   });
   var vWord = document.querySelector(".v-word");
   var vWords = ["Umeed", "Nashay se Inkar", "Zindagi se Pyaar"];
