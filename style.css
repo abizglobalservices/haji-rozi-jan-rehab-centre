@@ -335,7 +335,7 @@ h2 .w.on{color:var(--ink)}
 .count .roller span{height:1em;line-height:1}
 .video-scene{background:#eef5ef}
 .video-scene img{display:none}
-.v-word{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(3.4rem,11vw,9rem);font-weight:800;letter-spacing:.02em;color:transparent;background-image:url("assets/hero.jpg?v=37");background-size:cover;background-position:center;-webkit-background-clip:text;background-clip:text;animation:maskPan 12s ease-in-out infinite alternate;text-align:center;line-height:1}
+.v-word{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(3.4rem,11vw,9rem);font-weight:800;letter-spacing:.02em;color:transparent;background-image:url("assets/hero.jpg?v=38");background-size:cover;background-position:center;-webkit-background-clip:text;background-clip:text;animation:maskPan 12s ease-in-out infinite alternate;text-align:center;line-height:1}
 @keyframes maskPan{from{background-position:20% 40%}to{background-position:80% 60%}}
 .video-panel.paused .v-word{animation-play-state:paused}
 .footer-nav a{overflow:hidden;display:inline-block;height:1.35em;line-height:1.35em}
@@ -549,3 +549,13 @@ section[id],footer[id]{scroll-margin-top:84px}
   .glass-pill{margin-bottom:.8rem}
 }
 #preloader{transition:opacity .35s ease,visibility .35s}
+
+/* v38 icon popup animation */
+@keyframes iconPop{0%{transform:scale(0) rotate(-14deg);opacity:0}60%{transform:scale(1.18) rotate(4deg);opacity:1}80%{transform:scale(.94) rotate(-2deg)}100%{transform:scale(1) rotate(0);opacity:1}}
+.why-card .icon-badge{opacity:0}
+.why-card.in .icon-badge{animation:iconPop .75s cubic-bezier(.22,.8,.24,1) both}
+.why-cards .why-card:nth-child(1).in .icon-badge{animation-delay:.05s}
+.why-cards .why-card:nth-child(2).in .icon-badge{animation-delay:.2s}
+.why-cards .why-card:nth-child(3).in .icon-badge{animation-delay:.35s}
+.why-cards .why-card:nth-child(4).in .icon-badge{animation-delay:.5s}
+.why-card:hover .icon-badge{transform:scale(1.12) rotate(-4deg);transition:transform .35s cubic-bezier(.22,.8,.24,1)}
