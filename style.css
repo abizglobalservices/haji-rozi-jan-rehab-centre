@@ -447,3 +447,7 @@ h1{font-weight:800}
 /* v24 Lora heading font */
 h1,h2,h3,.brand,.stat-card b,.footer-brand strong{font-family:Lora,Georgia,serif;letter-spacing:0;font-weight:600}
 h1{font-weight:700}
+
+/* v25 Libre Baskerville heading font */
+h1,h2,h3,.brand,.stat-card b,.footer-brand strong{font-family:"Libre Baskerville",Georgia,serif;letter-spacing:0;font-weight:400}
+h1{font-weight:700}
