@@ -443,3 +443,7 @@ h1,h2,h3,.brand,.stat-card b,.plan-price,.story-card blockquote,.footer-word{fon
 /* v19 decent elegant heading font */
 h1,h2,h3,.brand,.stat-card b,.footer-word,.footer-brand strong,.footer-slogan{font-family:"Plus Jakarta Sans",Manrope,sans-serif;letter-spacing:-.02em;font-weight:700}
 h1{font-weight:800}
+
+/* v24 Lora heading font */
+h1,h2,h3,.brand,.stat-card b,.footer-brand strong{font-family:Lora,Georgia,serif;letter-spacing:0;font-weight:600}
+h1{font-weight:700}
