@@ -100,3 +100,15 @@
   }, 3600);
 })();
 document.querySelectorAll('#nav a').forEach(function(a){a.addEventListener('click',function(){var n=document.getElementById('nav');if(n)n.classList.remove('open');var b=document.getElementById('burger');if(b)b.setAttribute('aria-expanded','false');});});
+
+// v39: WhatsApp float fades out before footer text reaches it
+(function () {
+  var waFloat = document.querySelector(".wa-float");
+  var footEl = document.querySelector("footer");
+  if (waFloat && footEl && "IntersectionObserver" in window) {
+    var fio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { waFloat.classList.toggle("hide", e.isIntersecting); });
+    }, { threshold: 0, rootMargin: "0px 0px -90px 0px" });
+    fio.observe(footEl);
+  }
+})();
