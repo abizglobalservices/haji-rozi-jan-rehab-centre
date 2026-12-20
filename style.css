@@ -633,3 +633,16 @@ section[id],footer[id]{scroll-margin-top:84px}
   .hero-centre{padding-top:88px}
   .hero-centre p{font-size:.95rem}
 }
+
+/* v49: hero image fills at every size, small-phone fit, WhatsApp clear of hero stat */
+.hero-bg picture{position:absolute;inset:0;display:block}
+.hero-bg img{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:640px){
+  .hero-bottom{padding-right:88px}
+}
+@media(max-width:380px){
+  .hero h1{font-size:2.3rem;line-height:1.02}
+  .hero-centre{padding-top:72px}
+  .hero-centre p{font-size:.9rem;line-height:1.5}
+  .glass-pill{font-size:.85rem;padding:.5rem 1rem}
+}
