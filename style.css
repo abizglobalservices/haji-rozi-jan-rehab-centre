@@ -646,3 +646,7 @@ section[id],footer[id]{scroll-margin-top:84px}
   .hero-centre p{font-size:.9rem;line-height:1.5}
   .glass-pill{font-size:.85rem;padding:.5rem 1rem}
 }
+
+/* v50: hero bottom photo visible through lighter gradient */
+.hero-bg::after{background:linear-gradient(180deg,rgba(4,47,27,.40),rgba(4,47,27,.10) 45%,rgba(4,47,27,.38))}
+.hero-bottom{text-shadow:0 2px 14px rgba(0,0,0,.45)}
