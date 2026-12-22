@@ -697,3 +697,10 @@ section[id],footer[id]{scroll-margin-top:84px}
 .cert-figure{max-width:640px;margin:2rem auto 0;text-align:center}
 .cert-figure img{width:100%;height:auto;object-fit:contain;border-radius:16px;box-shadow:0 18px 50px rgba(10,46,77,.18);background:#fff}
 .cert-figure figcaption{margin-top:1rem;font-weight:700;color:var(--deep,#0a2e4d)}
+@media(max-width:1180px) and (min-width:1021px){
+  .brand-text strong{font-size:.86rem}
+  .brand-text small{font-size:.58rem}
+  .nav{gap:1rem}
+  .nav a{font-size:.9rem}
+  .header-right .btn{padding:.65rem 1rem;font-size:.88rem;white-space:nowrap}
+}
