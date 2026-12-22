@@ -678,3 +678,22 @@ section[id],footer[id]{scroll-margin-top:84px}
   .hero-bottom{padding-bottom:12px}
   .hero-stat small{font-size:.8rem}
 }
+
+/* v54: client round 2026-12-21/22 */
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-text strong{font-size:1rem;white-space:nowrap}
+.brand-text small{font-size:.68rem;font-weight:600;opacity:.75;white-space:nowrap}
+@media(max-width:640px){
+  .brand-text strong{font-size:.82rem;white-space:normal}
+  .brand-text small{font-size:.6rem;white-space:normal}
+}
+.hero-urdu{font-size:1.5rem;margin:.2rem 0 0;color:#fff}
+.hero-en{font-size:1rem;font-weight:700;letter-spacing:.04em;margin:.1rem 0 .4rem;color:#fff}
+@media(max-width:380px){.hero-urdu{font-size:1.2rem}.hero-en{font-size:.9rem}}
+.hero-bg img{animation:heroKen 24s ease-in-out infinite alternate}
+@keyframes heroKen{from{transform:scale(1)}to{transform:scale(1.08) translateX(-1%)}}
+@media(prefers-reduced-motion:reduce){.hero-bg img{animation:none}}
+.team-photo{width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:center top;display:block;margin:0 auto 1rem;border:3px solid var(--mint,#eef4f8)}
+.cert-figure{max-width:640px;margin:2rem auto 0;text-align:center}
+.cert-figure img{width:100%;height:auto;object-fit:contain;border-radius:16px;box-shadow:0 18px 50px rgba(10,46,77,.18);background:#fff}
+.cert-figure figcaption{margin-top:1rem;font-weight:700;color:var(--deep,#0a2e4d)}
