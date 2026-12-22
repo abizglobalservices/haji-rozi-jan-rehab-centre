@@ -704,3 +704,11 @@ section[id],footer[id]{scroll-margin-top:84px}
   .nav a{font-size:.9rem}
   .header-right .btn{padding:.65rem 1rem;font-size:.88rem;white-space:nowrap}
 }
+.cert-action{text-align:center;margin-top:1.5rem}
+.cert-action p{margin-top:1rem;font-weight:700;color:var(--deep,#0a2e4d)}
+.cert-modal{position:fixed;inset:0;z-index:300;background:rgba(4,26,43,.88);display:flex;align-items:center;justify-content:center;padding:1rem;overflow:auto}
+.cert-modal[hidden]{display:none}
+.cert-modal figure{max-width:640px;width:100%;text-align:center;margin:auto}
+.cert-modal img{width:100%;height:auto;max-height:86svh;object-fit:contain;border-radius:14px;background:#fff}
+.cert-modal figcaption{margin-top:.8rem;color:#fff;font-weight:700}
+.cert-close{position:fixed;top:1rem;right:1rem;width:48px;height:48px;border-radius:50%;border:none;background:#fff;color:var(--deep,#0a2e4d);font-size:1.8rem;line-height:1;cursor:pointer;z-index:301}

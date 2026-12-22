@@ -112,3 +112,15 @@ document.querySelectorAll('#nav a').forEach(function(a){a.addEventListener('clic
     fio.observe(footEl);
   }
 })();
+
+/* Certificate modal */
+(function(){
+  var btn=document.getElementById('certBtn'),modal=document.getElementById('certModal'),close=document.getElementById('certClose');
+  if(!btn||!modal||!close)return;
+  function open(){modal.hidden=false;document.body.style.overflow='hidden';close.focus();}
+  function shut(){modal.hidden=true;document.body.style.overflow='';btn.focus();}
+  btn.addEventListener('click',open);
+  close.addEventListener('click',shut);
+  modal.addEventListener('click',function(e){if(e.target===modal)shut();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hidden)shut();});
+})();
