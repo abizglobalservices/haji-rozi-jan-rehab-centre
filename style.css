@@ -727,3 +727,7 @@ section[id],footer[id]{scroll-margin-top:84px}
 /* v62 journey urdu teal + small header name */
 .video-panel .urdu,.journey .urdu{color:#0b7a68!important}
 @media(max-width:400px){.brand-text strong{font-size:.95rem;white-space:nowrap}.brand-text small{font-size:.68rem;white-space:nowrap}}
+
+/* v63 journey urdu selector fix + 320 header */
+.centre-head p.urdu{color:#0b7a68;font-size:2rem}
+@media(max-width:340px){.brand-text strong{font-size:.8rem}.brand-text small{font-size:.62rem}}
