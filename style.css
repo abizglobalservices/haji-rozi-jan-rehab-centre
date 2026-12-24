@@ -723,3 +723,7 @@ section[id],footer[id]{scroll-margin-top:84px}
 .team-photo{border:3px solid #1b6ac9}
 .team-ava{border:3px solid #1b6ac9}
 .stat-card b{font-size:clamp(1.4rem,3vw,2rem)}
+
+/* v62 journey urdu teal + small header name */
+.video-panel .urdu,.journey .urdu{color:#0b7a68!important}
+@media(max-width:400px){.brand-text strong{font-size:.95rem;white-space:nowrap}.brand-text small{font-size:.68rem;white-space:nowrap}}
