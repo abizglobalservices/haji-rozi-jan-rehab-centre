@@ -712,3 +712,14 @@ section[id],footer[id]{scroll-margin-top:84px}
 .cert-modal img{width:100%;height:auto;max-height:86svh;object-fit:contain;border-radius:14px;background:#fff}
 .cert-modal figcaption{margin-top:.8rem;color:#fff;font-weight:700}
 .cert-close{position:fixed;top:1rem;right:1rem;width:48px;height:48px;border-radius:50%;border:none;background:#fff;color:var(--deep,#0a2e4d);font-size:1.8rem;line-height:1;cursor:pointer;z-index:301}
+
+/* v60 client round 2026-12-23 */
+.hero-urdu{color:#7fe3c3;font-size:2rem;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.hero-en{font-size:.92rem}
+@media(max-width:380px){.hero-urdu{font-size:1.55rem}.hero-en{font-size:.85rem}}
+.urdu{color:#0e8c7a;font-size:2rem}
+.values-list{list-style:none;padding:0;margin:0;display:grid;gap:.55rem;text-align:left}
+.values-list li{line-height:1.5}
+.team-photo{border:3px solid #1b6ac9}
+.team-ava{border:3px solid #1b6ac9}
+.stat-card b{font-size:clamp(1.4rem,3vw,2rem)}
