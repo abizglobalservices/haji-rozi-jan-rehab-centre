@@ -60,9 +60,9 @@
   function scrubHeadings() {
     document.querySelectorAll("h2").forEach(function (h) {
       var r = h.getBoundingClientRect();
-      var p = Math.max(0, Math.min(1, (window.innerHeight * 0.92 - r.top) / (window.innerHeight * 0.55)));
+      var p = Math.max(0, Math.min(1, (window.innerHeight * 0.95 - r.top) / (window.innerHeight * 0.35)));
       var words = h.querySelectorAll(".w");
-      words.forEach(function (w, i) { w.classList.toggle("on", p >= (i + 0.5) / words.length); });
+      words.forEach(function (w, i) { w.classList.toggle("on", p >= i / words.length); });
     });
   }
   window.addEventListener("scroll", function () { requestAnimationFrame(scrubHeadings); }, { passive: true });
