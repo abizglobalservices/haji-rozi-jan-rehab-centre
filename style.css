@@ -335,7 +335,7 @@ h2 .w.on{color:var(--ink)}
 .count .roller span{height:1em;line-height:1}
 .video-scene{background:#eef5ef}
 .video-scene img{display:none}
-.v-word{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(3.4rem,11vw,9rem);font-weight:800;letter-spacing:.02em;color:transparent;background-image:url("assets/hero.jpg?v=82");background-size:cover;background-position:center;-webkit-background-clip:text;background-clip:text;animation:maskPan 12s ease-in-out infinite alternate;text-align:center;line-height:1}
+.v-word{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(3.4rem,11vw,9rem);font-weight:800;letter-spacing:.02em;color:transparent;background-image:url("assets/hero.jpg?v=83");background-size:cover;background-position:center;-webkit-background-clip:text;background-clip:text;animation:maskPan 12s ease-in-out infinite alternate;text-align:center;line-height:1}
 @keyframes maskPan{from{background-position:20% 40%}to{background-position:80% 60%}}
 .video-panel.paused .v-word{animation-play-state:paused}
 .footer-nav a{overflow:hidden;display:inline-block;height:1.35em;line-height:1.35em}
@@ -800,3 +800,9 @@ h2 .w{color:inherit}
 
 /* v82 320 header */
 @media(max-width:340px){.brand-text strong{font-size:.58rem!important}.brand-text small{font-size:.48rem!important}.brand-mark{width:28px!important;height:28px!important;flex-basis:28px!important}}
+
+/* v83 remaining classes */
+.pl-logo{width:72px;height:72px;border-radius:50%}.pl-name{font-weight:800;color:var(--deep)}.pl-bar{width:160px;height:4px;background:#dbe7f0;border-radius:99px;overflow:hidden}
+.sc1,.sc2,.sc3,.sc4{border-top:4px solid var(--green)}.j-grid{display:block}.rail-label{display:none}.acc{display:grid;gap:.5rem}
+.footer-brand-col{min-width:220px}.footer-doc{line-height:1.5}
+@media(max-width:820px){nav.main.open{top:72px}}
