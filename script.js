@@ -1,18 +1,18 @@
 (function () {
   "use strict";
-  document.getElementById("year").textContent = new Date().getFullYear();
+  var yr=document.getElementById("year"); if(yr) yr.textContent=new Date().getFullYear();
   window.addEventListener("load", function () {
-    setTimeout(function () { document.getElementById("preloader").classList.add("done"); }, 200);
+    setTimeout(function () { (function(){var pl=document.getElementById("preloader"); if(pl) pl.classList.add("done");})(); }, 200);
   });
-  setTimeout(function () { document.getElementById("preloader").classList.add("done"); }, 1100);
+  setTimeout(function () { (function(){var pl=document.getElementById("preloader"); if(pl) pl.classList.add("done");})(); }, 1100);
 
-  var burger = document.getElementById("burger");
-  var nav = document.getElementById("nav");
-  burger.addEventListener("click", function () {
+  var burger = document.getElementById("burger") || document.querySelector(".burger");
+  var nav = document.getElementById("nav") || document.querySelector("nav");
+  if(burger && nav) burger.addEventListener("click", function () {
     var open = nav.classList.toggle("open");
     burger.setAttribute("aria-expanded", open ? "true" : "false");
   });
-  nav.querySelectorAll("a").forEach(function (a) {
+  if(nav) nav.querySelectorAll("a").forEach(function (a) {
     a.addEventListener("click", function () { nav.classList.remove("open"); });
   });
 
@@ -44,7 +44,7 @@
 
   var panel = document.getElementById("videoPanel");
   var vBtn = document.getElementById("videoBtn");
-  vBtn.addEventListener("click", function () {
+  if(vBtn && panel) vBtn.addEventListener("click", function () {
     var paused = panel.classList.toggle("paused");
     vBtn.innerHTML = paused ? "&#9654;" : "&#10073;&#10073;";
     vBtn.setAttribute("aria-label", paused ? "Play animation" : "Pause animation");
