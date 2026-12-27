@@ -93,7 +93,7 @@
   var vWord = document.querySelector(".v-word");
   var vWords = ["Umeed", "Nashay se Inkar", "Zindagi se Pyaar"];
   var vIndex = 0;
-  setInterval(function () {
+  if(panel && vWord) setInterval(function () {
     if (panel.classList.contains("paused")) return;
     vIndex = (vIndex + 1) % vWords.length;
     vWord.textContent = vWords[vIndex];
