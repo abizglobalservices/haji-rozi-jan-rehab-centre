@@ -737,3 +737,7 @@ section[id],footer[id]{scroll-margin-top:84px}
 
 /* v66 mobile hero family whole */
 @media(max-width:820px){.hero-bg img{object-position:100% center}}
+
+/* v67 mobile hero portrait whole + 320 header menu */
+@media(max-width:820px){.hero-bg img{object-position:center bottom}}
+@media(max-width:360px){.brand-mark img{width:36px;height:36px}.brand-text strong{font-size:.72rem}.brand-text small{font-size:.58rem}}
